@@ -72,7 +72,7 @@ button:focus-visible,select:focus-visible,.people:focus-visible{outline:3px soli
 body,h1,h2,h3,.large,.split .large,.meet h3{font-family:Poppins,"Segoe UI",sans-serif}
 h1,h2{font-weight:600}h1{font-size:clamp(40px,5.1vw,78px)}h1 em{font-style:normal}
 .carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
-.carousel>button{border-radius:50%}.people{padding-bottom:0;scrollbar-width:none}.people::-webkit-scrollbar{display:none}
+.carousel>button{border:0;font-size:28px;font-weight:800}.people{padding-bottom:0;scrollbar-width:none}.people::-webkit-scrollbar{display:none}
 @media(max-width:620px){.carousel{gap:5px}.carousel>button{width:34px;height:40px}.people-track{grid-auto-columns:100%}h1{font-size:clamp(36px,8.8vw,55px)}}
 .lang-switch{position:fixed;top:12px;right:12px;z-index:5;display:grid;place-items:center;min-width:42px;min-height:42px;color:var(--ink);background:var(--surface);border:1px solid #77879c;border-radius:22px;font:600 14px Poppins,sans-serif}
 .bar{padding-right:42px}.people.sliding{scroll-snap-type:none;overflow-x:hidden}
