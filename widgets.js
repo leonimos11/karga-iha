@@ -5,43 +5,44 @@ function updateArrows() {
   back.disabled = people.scrollLeft < 2;
   next.disabled = people.scrollLeft >= people.scrollWidth - people.clientWidth - 2;
 }
-let frame = 0;
-let destination = 0;
-function stopSlide() {
-  cancelAnimationFrame(frame);
-  frame = 0;
+const track = document.querySelector(".people-track");
+let animation;
+let destination;
+
+function finishSlide() {
+  if (!animation) return;
+  animation.cancel();
+  people.scrollLeft = destination;
+  animation = undefined;
   people.classList.remove("sliding");
+  updateArrows();
 }
+
 function moveCard(direction) {
-  const cards = people.children;
-  if (cards.length < 2) return;
+  if (animation || track.children.length < 2) return;
+  const [first, second] = track.children;
+  const step = second.offsetLeft - first.offsetLeft;
   const from = people.scrollLeft;
-  const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-  destination = Math.max(0, Math.min(people.scrollWidth - people.clientWidth, (frame ? destination : from) + direction * step));
-  cancelAnimationFrame(frame);
-  frame = 0;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    stopSlide();
-    people.scrollLeft = destination;
-    return;
-  }
+  destination = Math.max(0, Math.min(people.scrollWidth - people.clientWidth, from + direction * step));
+  if (Math.abs(destination - from) < 1) return;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   people.classList.add("sliding");
-  let start;
-  function slide(now) {
-    start ??= now;
-    const progress = Math.min(1, (now - start) / 680);
-    people.scrollLeft = from + (destination - from) * (1 - Math.cos(Math.PI * progress)) / 2;
-    if (progress < 1) frame = requestAnimationFrame(slide);
-    else stopSlide();
-  }
-  frame = requestAnimationFrame(slide);
+  animation = track.animate(
+    [{ transform: "translateX(0px)" }, { transform: `translateX(${from - destination}px)` }],
+    { duration: reducedMotion ? 320 : 720, easing: "cubic-bezier(.45, 0, .25, 1)", fill: "forwards" }
+  );
+  animation.onfinish = finishSlide;
 }
-people.addEventListener("pointerdown", stopSlide);
-people.addEventListener("wheel", stopSlide, {passive:true});
+
+people.addEventListener("pointerdown", finishSlide);
 back.onclick = () => moveCard(-1);
 next.onclick = () => moveCard(1);
 people.addEventListener("scroll", updateArrows, {passive:true});
-window.addEventListener("resize", updateArrows);
+window.addEventListener("resize", () => {
+  finishSlide();
+  updateArrows();
+});
 updateArrows();
 
 const languageLink = document.querySelector(".lang-switch");
