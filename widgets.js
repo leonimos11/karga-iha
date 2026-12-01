@@ -18,10 +18,10 @@ function finishSlide() {
   updateArrows();
 }
 
-function moveCard(direction) {
-  if (animation || track.children.length < 2) return;
-  const [first, second] = track.children;
-  const step = second.offsetLeft - first.offsetLeft;
+function movePair(direction) {
+  if (animation || track.children.length < 3) return;
+  const [first, , third] = track.children;
+  const step = third.offsetLeft - first.offsetLeft;
   const from = people.scrollLeft;
   destination = Math.max(0, Math.min(people.scrollWidth - people.clientWidth, from + direction * step));
   if (Math.abs(destination - from) < 1) return;
@@ -36,8 +36,8 @@ function moveCard(direction) {
 }
 
 people.addEventListener("pointerdown", finishSlide);
-back.onclick = () => moveCard(-1);
-next.onclick = () => moveCard(1);
+back.onclick = () => movePair(-1);
+next.onclick = () => movePair(1);
 people.addEventListener("scroll", updateArrows, {passive:true});
 window.addEventListener("resize", () => {
   finishSlide();
