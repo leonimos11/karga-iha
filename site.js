@@ -11,6 +11,8 @@ function showPublicCalendar(address) {
   publicUrl.searchParams.set("hl", "tr");
   publicUrl.searchParams.set("ctz", "Europe/Istanbul");
   link.href = publicUrl.href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
   const frame = document.createElement("iframe");
   frame.src = publicUrl.href;
   frame.title = "Karga İHA herkese açık etkinlikleri";
