@@ -87,13 +87,16 @@ window.addEventListener("resize", scheduleScrollIndicators);
 scheduleScrollIndicators();
 
 function playOpening() {
-  if (reducedMotion.matches || location.hash) return;
+  const root = document.documentElement;
+  if (!root.classList.contains("opening-pending")) return;
+  if (reducedMotion.matches) {
+    root.classList.remove("opening-pending");
+    return;
+  }
   try {
-    const directIntro = new URLSearchParams(location.search).get("intro") === "1"
-      && performance.getEntriesByType("navigation")[0]?.type === "navigate";
-    if (!directIntro && sessionStorage.getItem("karga-cinematic-seen")) return;
     sessionStorage.setItem("karga-cinematic-seen", "1");
   } catch {
+    root.classList.remove("opening-pending");
     return;
   }
 
@@ -117,6 +120,7 @@ function playOpening() {
   function close() {
     clearTimeout(timeout);
     document.removeEventListener("keydown", onKeyDown);
+    root.classList.remove("opening-pending");
     opening.remove();
   }
   function onKeyDown(event) {
@@ -126,7 +130,7 @@ function playOpening() {
   opening.addEventListener("animationend", event => {
     if (event.target === opening && !event.pseudoElement) close();
   });
-  document.documentElement.classList.add("has-played-opening");
+  root.classList.add("has-played-opening");
   document.body.prepend(opening);
 
   // Measure both logos before the opening animation starts.

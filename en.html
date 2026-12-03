@@ -1,11 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  html.opening-pending { background: #060911; }
+  html.opening-pending body { background: #060911; }
+  html.opening-pending body > :not(.flight-opening) { visibility: hidden; }
+}
+</style>
+<script>
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+  try {
+    const directIntro = new URLSearchParams(location.search).get("intro") === "1"
+      && performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    const root = document.documentElement;
+    if (!directIntro && sessionStorage.getItem("karga-cinematic-seen")) return;
+    root.classList.add("opening-pending");
+    setTimeout(() => {
+      if (!document.querySelector(".flight-opening")) root.classList.remove("opening-pending");
+    }, 5500);
+  } catch {
+    // An unavailable session store should leave the homepage visible.
+  }
+})();
+</script>
+
 <meta charset="utf-8"><meta name="theme-color" content="#0a0d12"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karga İHA | Student UAV Team</title>
 <meta name="description" content="Meet Karga, a student UAV team exploring aircraft design, avionics and autonomous flight. Discover our work or book a meeting.">
 <link rel="canonical" href="https://kargaiha.com/en.html"><meta property="og:url" content="https://kargaiha.com/en.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Karga UAV Team"><meta property="og:description" content="Meet Karga, a student UAV team exploring aircraft design, avionics and autonomous flight. Discover our work or book a meeting."><meta property="og:image" content="https://kargaiha.com/assets/paylasim.png"><meta property="og:image:alt" content="Karga emblem on a navy background"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/karga.webp"><link rel="stylesheet" href="assets/fonts/poppins.css"><link rel="stylesheet" href="site.css?v=opening-tone"><script src="ayarlar.js" defer></script><script src="assets/lenis/lenis.min.js" defer></script><script src="site.js?v=github-intro" defer></script><script src="widgets.js?v=team-loop" defer></script>
+<link rel="icon" href="assets/karga.webp"><link rel="stylesheet" href="assets/fonts/poppins.css"><link rel="stylesheet" href="site.css?v=opening-paint"><script src="ayarlar.js" defer></script><script src="assets/lenis/lenis.min.js" defer></script><script src="site.js?v=opening-paint" defer></script><script src="widgets.js?v=team-loop" defer></script>
 </head>
 <body id="ust"><a class="skip" href="#icerik">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="#ust" aria-label="Karga team home"><img width="1192" height="525" src="assets/karga-acik.webp" alt="">KARGA İHA</a><nav aria-label="Main navigation"><a href="#takim">About</a><a href="#calismalar">Our work</a><a href="#projeler">Projects</a><a href="#ekip">Members</a><a href="#takvim">Calendar</a></nav></div><a class="lang-switch" href="index.html" hreflang="tr" lang="tr" aria-label="Türkçeye geç">TR</a><div class="reading-progress" aria-hidden="true"></div></header>
