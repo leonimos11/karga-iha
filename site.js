@@ -89,7 +89,9 @@ scheduleScrollIndicators();
 function playOpening() {
   if (reducedMotion.matches || location.hash) return;
   try {
-    if (sessionStorage.getItem("karga-cinematic-seen")) return;
+    const directIntro = new URLSearchParams(location.search).get("intro") === "1"
+      && performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    if (!directIntro && sessionStorage.getItem("karga-cinematic-seen")) return;
     sessionStorage.setItem("karga-cinematic-seen", "1");
   } catch {
     return;
