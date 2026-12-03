@@ -494,3 +494,60 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 
 #mentor > div { margin-inline: auto; text-align: center; }
 #mentor p { margin-inline: auto; }
+
+@media (max-width: 650px) {
+  html { scroll-padding-top: 112px; }
+  .wrap { width: calc(100% - 32px); }
+  .bar {
+    min-height: 0;
+    padding: 8px 0 5px;
+    display: grid;
+    gap: 2px;
+  }
+  .brand { gap: 8px; min-height: 40px; font-size: 16px; padding-right: 46px; }
+  .lang-switch { top: 9px; right: 16px; min-width: 36px; min-height: 36px; }
+  header nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  header nav a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 4px;
+    font-size: clamp(11px, 3.15vw, 14px);
+    white-space: nowrap;
+  }
+  .hero.horizon { padding-block: 33px 24px; gap: 0; }
+  .horizon h1 { font-size: clamp(29px, 8.3vw, 54px); }
+  .horizon .plate { min-height: clamp(118px, 34vw, 195px); }
+  .hero.horizon figure { margin-top: 8px; }
+  .hero-summary { margin-top: 18px; gap: 16px; }
+  .hero-summary .lead { font-size: 15px; line-height: 1.6; }
+  .hero-summary .actions { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+  .hero-summary .actions a { min-height: 44px; font-size: 12px; }
+  .hero-summary .btn { padding: 9px 12px; gap: 8px; }
+  .hero-summary .textlink { display: flex; align-items: center; width: fit-content; }
+  .ivory-band { --fade: 64px; }
+  .project-photo { padding: 22px; min-height: 146px; }
+  #ekip .carousel { grid-template-columns: 36px minmax(0,1fr) 36px; gap: 4px; }
+  #ekip .carousel button { width: 36px; height: 44px; padding: 0; }
+  #ekip .bio { padding: 12px 10px; }
+  #ekip .bio h3 { font-size: clamp(14px, 3.8vw, 19px); }
+  #ekip .bio small { font-size: 11px; }
+  #mentor > div { padding: 22px 14px; }
+  .cal-live { padding: 0 16px 16px; border: 0; }
+  .cal-live iframe { display: none; }
+  .cal-live > a {
+    display: block;
+    text-align: center;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .foot { gap: 12px; flex-wrap: wrap; overflow-wrap: anywhere; }
+}
