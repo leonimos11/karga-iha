@@ -454,12 +454,10 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   --panel: #e9e3d9;
   --line: #c8bfb2;
   --accent: #8a4c2e;
-  position: relative;
-  background: var(--paper);
-  box-shadow: 0 0 0 100vmax var(--paper);
-  clip-path: inset(0 -100vmax);
+  color: var(--ink);
 }
 .ivory-section .person {
+  color: var(--ink);
   background: linear-gradient(145deg, var(--surface), var(--paper));
 }
 .ivory-section .bio .deputy { color: var(--muted); }
@@ -471,3 +469,14 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 #ekip.ivory-section { padding-bottom: clamp(28px, 5vw, 64px); }
 #mentor.ivory-section { border-top: 0; padding-top: 0; }
 #takvim { background: #101722; }
+
+.ivory-band {
+  --fade: clamp(80px, 11vw, 172px);
+  padding-block: var(--fade);
+  background: linear-gradient(to bottom,
+    var(--before), #78808a calc(var(--fade) * .52), #f4f1eb var(--fade),
+    #f4f1eb calc(100% - var(--fade)), #78808a calc(100% - var(--fade) * .52), var(--after));
+}
+.ivory-about { --before: var(--paper); --after: var(--surface); }
+.ivory-team { --before: #101929; --after: #101722; }
+.ivory-team .bio h3 { color: var(--ink); font-weight: 600; }

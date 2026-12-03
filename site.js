@@ -52,7 +52,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     });
   }, { threshold: 0.12 });
 
-  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, .carousel, #mentor h3, .meet, footer .socials";
+  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, #mentor h3, .meet, footer .socials";
   document.querySelectorAll(targets).forEach(target => {
     if (target.getBoundingClientRect().top >= window.innerHeight) reveals.observe(target);
   });
