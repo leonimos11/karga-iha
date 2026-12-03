@@ -285,3 +285,69 @@ nav a[aria-current="location"] { color: var(--accent); }
   .hero figcaption { letter-spacing: .04em; }
 }
 header nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+
+.hero.horizon {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 0;
+  min-height: 0;
+  padding-block: clamp(42px, 6vw, 92px) 28px;
+}
+.hero.horizon::before {
+  inset: 0 0 20%;
+  background: radial-gradient(ellipse at 50% 73%, #36506c 0%, #172941 28%, transparent 67%);
+}
+.horizon .intro { text-align: center; }
+.horizon h1 {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-size: clamp(34px, 7.1vw, 106px);
+  line-height: .99;
+}
+.horizon h1 em {
+  color: #e2ac83;
+  font-weight: 500;
+}
+.hero.horizon figure {
+  position: relative;
+  width: min(100%, 860px);
+  aspect-ratio: auto;
+  margin: -12px auto 0;
+  padding: 0;
+}
+.hero.horizon figure::before {
+  inset: 0 -12% 0;
+  background: repeating-linear-gradient(0deg, transparent 0 42px, #b6d4f124 43px, transparent 44px 47px),
+    radial-gradient(ellipse at 50% 55%, #91adc02b, transparent 61%);
+  mask-image: radial-gradient(ellipse, #000 4%, transparent 72%);
+}
+.horizon .plate {
+  position: relative;
+  min-height: clamp(150px, 23vw, 320px);
+}
+.hero.horizon .plate img {
+  width: min(82%, 630px);
+  filter: drop-shadow(0 20px 34px #030811cf);
+}
+.hero.horizon figcaption { border-color: #596b80; }
+.hero-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(24px, 3vw, 42px);
+}
+.horizon .hero-summary .lead, .horizon .actions { margin: 0; }
+.horizon .actions { flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .hero.horizon figure { margin-top: 0; }
+  .hero-summary { grid-template-columns: 1fr; gap: 18px; }
+  .horizon .actions { gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon .plate img { animation: horizon-glide 1100ms 120ms cubic-bezier(.18,.7,.22,1) both; }
+}
+@keyframes horizon-glide {
+  from { opacity: 0; transform: translateY(28px) scale(.93); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
