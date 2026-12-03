@@ -357,43 +357,99 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     position: fixed;
     inset: 0;
     z-index: 20;
+    isolation: isolate;
     display: grid;
     place-items: center;
+    overflow: hidden;
     pointer-events: none;
-    background: radial-gradient(ellipse at center, #172c46, #080e18 60%, #060a10);
-    animation: flight-open 1500ms cubic-bezier(.65,0,.25,1) both;
+    background: #060911;
+    animation: flight-open 3900ms cubic-bezier(.66,0,.24,1) both;
   }
-  .flight-opening::before {
+  .flight-opening::before, .flight-opening::after {
     content: "";
     position: absolute;
-    inset: 50% 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #f5be8e, #d8f4ff, #f5be8e, transparent);
-    animation: flight-scan 900ms ease-out both;
+    z-index: -1;
+    pointer-events: none;
   }
-  .flight-opening img {
-    position: relative;
-    width: min(66vw, 600px);
+  .flight-opening::before {
+    inset: -30%;
+    background: radial-gradient(ellipse at center, #c78150 0%, #55748e 8%, #243c61 22%, #060911 60%);
+    animation: flight-dawn 2900ms ease-out both;
+  }
+  .flight-opening::after {
+    inset: 49% 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #b77655 34%, #fff0d0 50%, #b77655 66%, transparent);
+    box-shadow: 0 0 26px 3px #e9a27777;
+    animation: flight-horizon 2450ms cubic-bezier(.2,.72,.25,1) both;
+  }
+  .flight-scene {
+    width: min(91vw, 840px);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .flight-scene img {
+    width: min(73vw, 650px);
     height: auto;
-    animation: flight-mark 960ms cubic-bezier(.21,.86,.33,1) both;
+    filter: drop-shadow(0 0 50px #c6e7ff55);
+    animation: flight-mark 3000ms cubic-bezier(.2,.75,.2,1) both;
   }
-  html.has-played-opening .horizon :is(h1 span, h1 em, .lead, .actions, figure, .plate img) {
-    animation: none;
+  .flight-scene strong {
+    margin-top: clamp(12px, 3vw, 32px);
+    color: #f5f4f1;
+    font-size: clamp(26px, 6vw, 78px);
+    line-height: 1.1;
+    letter-spacing: .16em;
+    text-indent: .16em;
+    animation: flight-title 3000ms cubic-bezier(.2,.75,.2,1) both;
   }
+  .flight-scene p {
+    margin: 10px 0 0;
+    color: #e4bc9a;
+    font-size: clamp(13px, 2vw, 20px);
+    animation: flight-motto 3100ms ease-out both;
+  }
+  .flight-skip {
+    position: absolute;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: clamp(16px, 4vw, 52px);
+    pointer-events: auto;
+    padding: 12px 16px;
+    border: 1px solid #8797ac;
+    border-radius: 6px;
+    background: #0b1525;
+    color: #f5f4f1;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  html.has-played-opening .horizon :is(h1 span, h1 em, .lead, .actions, figure, .plate img) { animation: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flight-opening { display:none; }
-}
+@media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 58% { clip-path: inset(0); opacity: 1; }
-  100% { clip-path: inset(50% 0); opacity: 0; }
+  0%, 78% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(51% 0); opacity: 0; }
+}
+@keyframes flight-dawn {
+  0% { opacity: 0; transform: scale(.45); }
+  50% { opacity: .88; }
+  100% { opacity: .55; transform: scale(1.25); }
+}
+@keyframes flight-horizon {
+  0% { opacity: 0; transform: scaleX(.02); }
+  32%, 55% { opacity: .9; }
+  100% { opacity: .18; transform: scaleX(1); }
 }
 @keyframes flight-mark {
-  from { opacity: 0; clip-path: inset(50% 0); transform: scale(.76); }
-  to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+  0%, 23% { opacity: 0; clip-path: inset(48% 45%); transform: translateY(28px) scale(.8); }
+  75%, 100% { opacity: 1; clip-path: inset(0); transform: translateY(0) scale(1); }
 }
-@keyframes flight-scan {
-  0% { opacity: 0; transform: scaleX(.08); }
-  36% { opacity: .9; }
-  100% { opacity: .23; transform: scaleX(1); }
+@keyframes flight-title {
+  0%, 47% { opacity: 0; transform: translateY(16px); }
+  78%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes flight-motto {
+  0%, 65% { opacity: 0; transform: translateY(8px); }
+  90%, 100% { opacity: 1; transform: translateY(0); }
 }

@@ -89,25 +89,45 @@ scheduleScrollIndicators();
 function playOpening() {
   if (reducedMotion.matches || location.hash) return;
   try {
-    if (sessionStorage.getItem("karga-opening-seen")) return;
-    sessionStorage.setItem("karga-opening-seen", "1");
+    if (sessionStorage.getItem("karga-cinematic-seen")) return;
+    sessionStorage.setItem("karga-cinematic-seen", "1");
   } catch {
     return;
   }
 
   const opening = document.createElement("div");
   opening.className = "flight-opening";
-  opening.setAttribute("aria-hidden", "true");
+  const scene = document.createElement("div");
+  scene.className = "flight-scene";
+  scene.setAttribute("aria-hidden", "true");
   const mark = document.createElement("img");
   mark.src = "assets/karga-acik.webp";
   mark.alt = "";
-  opening.append(mark);
+  const name = document.createElement("strong");
+  name.textContent = "KARGA İHA";
+  const motto = document.createElement("p");
+  motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
+  scene.append(mark, name, motto);
+  const skip = document.createElement("button");
+  skip.type = "button";
+  skip.className = "flight-skip";
+  skip.textContent = document.documentElement.lang === "tr" ? "Açılışı geç" : "Skip intro";
+  opening.append(scene, skip);
+
+  function close() {
+    clearTimeout(timeout);
+    opening.remove();
+  }
+  skip.addEventListener("click", close);
+  opening.addEventListener("keydown", event => {
+    if (event.key === "Escape") close();
+  });
   opening.addEventListener("animationend", event => {
-    if (event.target === opening) opening.remove();
+    if (event.target === opening && !event.pseudoElement) close();
   });
   document.documentElement.classList.add("has-played-opening");
-  document.body.append(opening);
-  setTimeout(() => opening.remove(), 1800);
+  document.body.prepend(opening);
+  const timeout = setTimeout(close, 4250);
 }
 
 playOpening();
