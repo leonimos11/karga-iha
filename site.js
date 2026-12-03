@@ -39,23 +39,26 @@ if (window.Lenis) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const played = new WeakSet();
   const reveals = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting);
-    visible.forEach(({ target }, index) => {
-      reveals.unobserve(target);
-      if (reducedMotion.matches) return;
+    let index = 0;
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting) {
+        played.delete(target);
+        continue;
+      }
+      if (intersectionRatio < .12 || played.has(target) || reducedMotion.matches) continue;
+      played.add(target);
       const distance = target.matches("h2") ? 34 : 20;
       target.animate(
-        [{ opacity: 0.25, translate: `0 ${distance}px` }, { opacity: 1, translate: "0 0" }],
-        { duration: 720, delay: Math.min(index, 4) * 65, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
+        [{ opacity: 0.25, translate: "0 " + distance + "px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 720, delay: Math.min(index++, 4) * 65, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
       );
-    });
-  }, { threshold: 0.12 });
+    }
+  }, { threshold: [0, .12] });
 
-  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, #mentor h3, .meet, footer .socials";
-  document.querySelectorAll(targets).forEach(target => {
-    if (target.getBoundingClientRect().top >= window.innerHeight) reveals.observe(target);
-  });
+  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, .person .bio, #mentor h3, .meet, footer .socials";
+  document.querySelectorAll(targets).forEach(target => reveals.observe(target));
 }
 
 const progress = document.querySelector(".reading-progress");
