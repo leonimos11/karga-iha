@@ -36,3 +36,22 @@ if (window.Lenis) {
       !event.shiftKey && Math.abs(deltaY) >= Math.abs(deltaX)
   });
 }
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const headings = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      headings.unobserve(target);
+      if (reducedMotion.matches) continue;
+      target.animate(
+        [{ opacity: 0.55, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 550, easing: "cubic-bezier(.2,.75,.25,1)" }
+      );
+    }
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll("main section h2").forEach(heading => {
+    if (heading.getBoundingClientRect().top >= window.innerHeight) headings.observe(heading);
+  });
+}
