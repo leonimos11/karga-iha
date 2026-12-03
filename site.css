@@ -377,7 +377,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     height: auto;
     animation: flight-mark 960ms cubic-bezier(.21,.86,.33,1) both;
   }
-  html:has(.flight-opening) .horizon :is(h1 span, h1 em, .lead, .actions, figure, .plate img) {
+  html.has-played-opening .horizon :is(h1 span, h1 em, .lead, .actions, figure, .plate img) {
     animation: none;
   }
 }

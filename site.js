@@ -105,6 +105,7 @@ function playOpening() {
   opening.addEventListener("animationend", event => {
     if (event.target === opening) opening.remove();
   });
+  document.documentElement.classList.add("has-played-opening");
   document.body.append(opening);
   setTimeout(() => opening.remove(), 1800);
 }
