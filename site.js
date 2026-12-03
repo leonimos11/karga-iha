@@ -39,19 +39,21 @@ if (window.Lenis) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const headings = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      headings.unobserve(target);
-      if (reducedMotion.matches) continue;
+  const reveals = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    visible.forEach(({ target }, index) => {
+      reveals.unobserve(target);
+      if (reducedMotion.matches) return;
+      const distance = target.matches("h2") ? 34 : 20;
       target.animate(
-        [{ opacity: 0.55, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
-        { duration: 550, easing: "cubic-bezier(.2,.75,.25,1)" }
+        [{ opacity: 0.25, translate: `0 ${distance}px` }, { opacity: 1, translate: "0 0" }],
+        { duration: 720, delay: Math.min(index, 4) * 65, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
       );
-    }
-  }, { threshold: 0.3 });
+    });
+  }, { threshold: 0.12 });
 
-  document.querySelectorAll("main section h2").forEach(heading => {
-    if (heading.getBoundingClientRect().top >= window.innerHeight) headings.observe(heading);
+  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, .carousel, #mentor h3, .meet, footer .socials";
+  document.querySelectorAll(targets).forEach(target => {
+    if (target.getBoundingClientRect().top >= window.innerHeight) reveals.observe(target);
   });
 }
