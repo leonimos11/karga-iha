@@ -145,3 +145,29 @@ function playOpening() {
 }
 
 playOpening();
+
+const emblemStage = document.querySelector(".horizon .plate");
+const emblemMotion = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
+if (emblemStage) {
+  emblemStage.addEventListener("pointermove", event => {
+    if (!emblemMotion.matches || event.pointerType !== "mouse"
+      || document.documentElement.classList.contains("opening-pending")) return;
+    const rect = emblemStage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    emblemStage.style.setProperty("--emblem-x", x * 32 + "px");
+    emblemStage.style.setProperty("--emblem-y", y * 22 + "px");
+    emblemStage.style.setProperty("--emblem-angle", x * 9 + "deg");
+    emblemStage.classList.add("tracking-emblem");
+  });
+
+  function resetEmblem() {
+    emblemStage.classList.remove("tracking-emblem");
+    for (const property of ["--emblem-x", "--emblem-y", "--emblem-angle"]) {
+      emblemStage.style.removeProperty(property);
+    }
+  }
+  emblemStage.addEventListener("pointerleave", resetEmblem);
+  emblemStage.addEventListener("pointercancel", resetEmblem);
+  emblemMotion.addEventListener("change", resetEmblem);
+}

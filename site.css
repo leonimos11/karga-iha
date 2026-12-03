@@ -480,3 +480,13 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 .ivory-about { --before: var(--paper); --after: var(--surface); }
 .ivory-team { --before: #101929; --after: #101722; }
 .ivory-team .bio h3 { color: var(--ink); font-weight: 600; }
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .horizon .plate img {
+    translate: var(--emblem-x, 0px) var(--emblem-y, 0px);
+    rotate: var(--emblem-angle, 0deg);
+    scale: 1;
+    transition: translate .48s cubic-bezier(.2,.75,.25,1), rotate .48s ease-out, scale .48s ease-out;
+  }
+  .horizon .tracking-emblem img { scale: 1.055; transition-duration: .22s; }
+}
