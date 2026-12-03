@@ -108,20 +108,17 @@ function playOpening() {
   const motto = document.createElement("p");
   motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
   scene.append(mark, name, motto);
-  const skip = document.createElement("button");
-  skip.type = "button";
-  skip.className = "flight-skip";
-  skip.textContent = document.documentElement.lang === "tr" ? "Açılışı geç" : "Skip intro";
-  opening.append(scene, skip);
+  opening.append(scene);
 
   function close() {
     clearTimeout(timeout);
+    document.removeEventListener("keydown", onKeyDown);
     opening.remove();
   }
-  skip.addEventListener("click", close);
-  opening.addEventListener("keydown", event => {
+  function onKeyDown(event) {
     if (event.key === "Escape") close();
-  });
+  }
+  document.addEventListener("keydown", onKeyDown);
   opening.addEventListener("animationend", event => {
     if (event.target === opening && !event.pseudoElement) close();
   });
