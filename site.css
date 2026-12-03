@@ -363,7 +363,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     overflow: hidden;
     pointer-events: none;
     background: #060911;
-    animation: flight-open 3900ms cubic-bezier(.66,0,.24,1) both;
+    animation: flight-open 4200ms cubic-bezier(.66,0,.24,1) both;
   }
   .flight-opening::before, .flight-opening::after {
     content: "";
@@ -428,7 +428,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 @media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 78% { clip-path: inset(0); opacity: 1; }
+  0%, 80% { clip-path: inset(0); opacity: 1; }
   100% { clip-path: inset(51% 0); opacity: 0; }
 }
 @keyframes flight-dawn {

@@ -127,7 +127,7 @@ function playOpening() {
   });
   document.documentElement.classList.add("has-played-opening");
   document.body.prepend(opening);
-  const timeout = setTimeout(close, 4250);
+  const timeout = setTimeout(close, 4550);
 }
 
 playOpening();
