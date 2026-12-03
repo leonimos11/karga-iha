@@ -373,7 +373,9 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   }
   .flight-opening::before {
     inset: -30%;
-    background: radial-gradient(ellipse at center, #c78150 0%, #55748e 8%, #243c61 22%, #060911 60%);
+    background:
+      linear-gradient(to bottom, transparent 36%, #101a2b 66%, #060911 88%),
+      radial-gradient(ellipse at 50% 45%, #ab7252 0%, #486078 12%, #1b304f 27%, #060911 63%);
     animation: flight-dawn 2900ms ease-out both;
   }
   .flight-opening::after {
@@ -396,7 +398,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     animation: flight-mark 4200ms cubic-bezier(.2,.75,.2,1) both;
   }
   .flight-scene strong {
-    margin-top: clamp(12px, 3vw, 32px);
+    margin-top: clamp(24px, 4.5vh, 52px);
     color: #f5f4f1;
     font-size: clamp(26px, 6vw, 78px);
     line-height: 1.1;
@@ -406,7 +408,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   }
   .flight-scene p {
     margin: 10px 0 0;
-    color: #e4bc9a;
+    color: #e8c6aa;
     font-size: clamp(13px, 2vw, 20px);
     animation: flight-motto 3100ms ease-out both;
   }
