@@ -103,6 +103,8 @@ function playOpening() {
   const mark = document.createElement("img");
   mark.src = "assets/karga-acik.webp";
   mark.alt = "";
+  mark.width = 1192;
+  mark.height = 525;
   const name = document.createElement("strong");
   name.textContent = "KARGA İHA";
   const motto = document.createElement("p");
@@ -124,6 +126,15 @@ function playOpening() {
   });
   document.documentElement.classList.add("has-played-opening");
   document.body.prepend(opening);
+
+  // Measure both logos before the opening animation starts.
+  mark.style.animation = "none";
+  const start = mark.getBoundingClientRect();
+  const hero = document.querySelector(".hero .plate img").getBoundingClientRect();
+  opening.style.setProperty("--mark-x", (hero.left + hero.width / 2 - start.left - start.width / 2) + "px");
+  opening.style.setProperty("--mark-y", (hero.top + hero.height / 2 - start.top - start.height / 2) + "px");
+  opening.style.setProperty("--mark-scale", hero.width / start.width);
+  mark.style.removeProperty("animation");
   const timeout = setTimeout(close, 4550);
 }
 

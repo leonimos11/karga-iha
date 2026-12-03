@@ -393,7 +393,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     width: min(73vw, 650px);
     height: auto;
     filter: drop-shadow(0 0 50px #c6e7ff55);
-    animation: flight-mark 3000ms cubic-bezier(.2,.75,.2,1) both;
+    animation: flight-mark 4200ms cubic-bezier(.2,.75,.2,1) both;
   }
   .flight-scene strong {
     margin-top: clamp(12px, 3vw, 32px);
@@ -414,8 +414,8 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 @media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 80% { clip-path: inset(0); opacity: 1; }
-  100% { clip-path: inset(51% 0); opacity: 0; }
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
 }
 @keyframes flight-dawn {
   0% { opacity: 0; transform: scale(.45); }
@@ -429,7 +429,8 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 @keyframes flight-mark {
   0%, 23% { opacity: 0; clip-path: inset(48% 45%); transform: translateY(28px) scale(.8); }
-  75%, 100% { opacity: 1; clip-path: inset(0); transform: translateY(0) scale(1); }
+  55%, 73% { opacity: 1; clip-path: inset(0); transform: translate(0, 0) scale(1); }
+  100% { opacity: 1; clip-path: inset(0); transform: translate(var(--mark-x, 0px), var(--mark-y, 0px)) scale(var(--mark-scale, 1)); }
 }
 @keyframes flight-title {
   0%, 47% { opacity: 0; transform: translateY(16px); }
