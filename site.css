@@ -491,3 +491,6 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   }
   .horizon .tracking-emblem img { scale: 1.055; transition-duration: .22s; }
 }
+
+#mentor > div { margin-inline: auto; text-align: center; }
+#mentor p { margin-inline: auto; }
