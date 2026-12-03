@@ -351,3 +351,49 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   from { opacity: 0; transform: translateY(28px) scale(.93); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, #172c46, #080e18 60%, #060a10);
+    animation: flight-open 1500ms cubic-bezier(.65,0,.25,1) both;
+  }
+  .flight-opening::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f5be8e, #d8f4ff, #f5be8e, transparent);
+    animation: flight-scan 900ms ease-out both;
+  }
+  .flight-opening img {
+    position: relative;
+    width: min(66vw, 600px);
+    height: auto;
+    animation: flight-mark 960ms cubic-bezier(.21,.86,.33,1) both;
+  }
+  html:has(.flight-opening) .horizon :is(h1 span, h1 em, .lead, .actions, figure, .plate img) {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-opening { display:none; }
+}
+@keyframes flight-open {
+  0%, 58% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(50% 0); opacity: 0; }
+}
+@keyframes flight-mark {
+  from { opacity: 0; clip-path: inset(50% 0); transform: scale(.76); }
+  to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+}
+@keyframes flight-scan {
+  0% { opacity: 0; transform: scaleX(.08); }
+  36% { opacity: .9; }
+  100% { opacity: .23; transform: scaleX(1); }
+}

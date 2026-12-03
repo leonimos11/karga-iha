@@ -85,3 +85,28 @@ function scheduleScrollIndicators() {
 window.addEventListener("scroll", scheduleScrollIndicators, { passive: true });
 window.addEventListener("resize", scheduleScrollIndicators);
 scheduleScrollIndicators();
+
+function playOpening() {
+  if (reducedMotion.matches || location.hash) return;
+  try {
+    if (sessionStorage.getItem("karga-opening-seen")) return;
+    sessionStorage.setItem("karga-opening-seen", "1");
+  } catch {
+    return;
+  }
+
+  const opening = document.createElement("div");
+  opening.className = "flight-opening";
+  opening.setAttribute("aria-hidden", "true");
+  const mark = document.createElement("img");
+  mark.src = "assets/karga-acik.webp";
+  mark.alt = "";
+  opening.append(mark);
+  opening.addEventListener("animationend", event => {
+    if (event.target === opening) opening.remove();
+  });
+  document.body.append(opening);
+  setTimeout(() => opening.remove(), 1800);
+}
+
+playOpening();
