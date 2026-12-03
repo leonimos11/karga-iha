@@ -57,3 +57,31 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     if (target.getBoundingClientRect().top >= window.innerHeight) reveals.observe(target);
   });
 }
+
+const progress = document.querySelector(".reading-progress");
+const menuSections = Array.from(document.querySelectorAll('header nav a[href^="#"]'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+})).filter(({ section }) => section);
+let scrollFrame = 0;
+let currentLink;
+
+function updateScrollIndicators() {
+  scrollFrame = 0;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.setProperty("--reading-progress", height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0);
+  const line = Math.max(window.innerHeight * .33, progress.getBoundingClientRect().bottom + 24);
+  const visible = menuSections.findLast(({ section }) => section.getBoundingClientRect().top <= line)?.link;
+  if (visible === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  visible?.setAttribute("aria-current", "location");
+  currentLink = visible;
+}
+
+function scheduleScrollIndicators() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollIndicators);
+}
+
+window.addEventListener("scroll", scheduleScrollIndicators, { passive: true });
+window.addEventListener("resize", scheduleScrollIndicators);
+scheduleScrollIndicators();

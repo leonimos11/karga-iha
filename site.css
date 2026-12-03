@@ -229,3 +229,59 @@ main section h2 { font-size: clamp(32px, 5.4vw, 72px); line-height: 1.02; }
 @media (max-width: 540px) {
   #calismalar dl { grid-template-columns: 1fr; }
 }
+
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #80a9bd, var(--accent));
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+nav a[aria-current="location"] { color: var(--accent); }
+
+.hero figure::after {
+  content: "";
+  position: absolute;
+  inset: 12% 3% 18%;
+  pointer-events: none;
+  border: 1px solid #8bb3d326;
+  border-radius: 50%;
+  transform: rotate(-21deg) scaleY(.65);
+  z-index: -1;
+}
+.hero figcaption {
+  padding: 12px 0 0;
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+#takim .split,
+#mentor.split { position: relative; }
+#takim > div { max-width: 900px; }
+#mentor > div {
+  padding: clamp(24px, 4vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #18283e, var(--paper));
+}
+.work-card { position: relative; overflow: hidden; }
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 25% auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, #96bed1, transparent);
+}
+.work-card dt { color: var(--ink); }
+#ekip .carousel { margin-top: clamp(20px, 4vw, 48px); }
+#ekip .person { min-height: 130px; display: grid; align-items: center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #ekip .person { transition: border-color .3s ease, background-color .3s ease; }
+  #ekip .person:hover .bio small { color: var(--accent); }
+}
+@media (max-width: 620px) {
+  #ekip .person { min-height: 108px; }
+  .hero figcaption { letter-spacing: .04em; }
+}
+header nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
