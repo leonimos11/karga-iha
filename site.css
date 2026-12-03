@@ -416,7 +416,8 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 @media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 100% { opacity: 1; }
+  0%, 88% { opacity: 1; }
+  100% { opacity: 0; }
 }
 @keyframes flight-dawn {
   0% { opacity: 0; transform: scale(.45); }
@@ -481,7 +482,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 .ivory-team { --before: #101929; --after: #101722; }
 .ivory-team .bio h3 { color: var(--ink); font-weight: 600; }
 
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .horizon .plate img {
     translate: var(--emblem-x, 0px) var(--emblem-y, 0px);
     rotate: var(--emblem-angle, 0deg);

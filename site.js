@@ -119,6 +119,7 @@ function playOpening() {
 
   function close() {
     clearTimeout(timeout);
+    clearTimeout(revealTimer);
     document.removeEventListener("keydown", onKeyDown);
     root.classList.remove("opening-pending");
     opening.remove();
@@ -141,17 +142,18 @@ function playOpening() {
   opening.style.setProperty("--mark-y", (hero.top + hero.height / 2 - start.top - start.height / 2) + "px");
   opening.style.setProperty("--mark-scale", hero.width / start.width);
   mark.style.removeProperty("animation");
+  const revealTimer = setTimeout(() => root.classList.remove("opening-pending"), 3650);
   const timeout = setTimeout(close, 4550);
 }
 
 playOpening();
 
 const emblemStage = document.querySelector(".horizon .plate");
-const emblemMotion = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
+const emblemMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 if (emblemStage) {
   emblemStage.addEventListener("pointermove", event => {
     if (!emblemMotion.matches || event.pointerType !== "mouse"
-      || document.documentElement.classList.contains("opening-pending")) return;
+      || document.querySelector(".flight-opening")) return;
     const rect = emblemStage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;
