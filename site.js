@@ -145,7 +145,7 @@ function playOpening() {
   opening.style.setProperty("--mark-y", (hero.top + hero.height / 2 - start.top - start.height / 2) + "px");
   opening.style.setProperty("--mark-scale", hero.width / start.width);
   mark.style.removeProperty("animation");
-  const revealTimer = setTimeout(() => root.classList.remove("opening-pending"), 3650);
+  const revealTimer = setTimeout(() => root.classList.remove("opening-pending"), 3200);
   const timeout = setTimeout(close, 4550);
 }
 

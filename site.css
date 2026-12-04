@@ -294,9 +294,8 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   padding-block: clamp(42px, 6vw, 92px) 28px;
 }
 .hero.horizon::before {
-  inset: 0 0 20%;
-  background: radial-gradient(ellipse at 50% 73%, #36506c 0%, #172941 28%, transparent 67%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  inset: 0;
+  background: radial-gradient(ellipse 50% 47% at 50% 53%, #36506c 0%, #172941 38%, #17294155 70%, transparent 100%);
 }
 .horizon .intro { text-align: center; }
 .horizon h1 {
@@ -320,7 +319,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   inset: 0 -12% 0;
   background: repeating-linear-gradient(0deg, transparent 0 42px, #b6d4f124 43px, transparent 44px 47px),
     radial-gradient(ellipse at 50% 55%, #91adc02b, transparent 61%);
-  mask-image: radial-gradient(ellipse, #000 4%, transparent 72%);
+  mask-image: radial-gradient(ellipse closest-side, #000 12%, #0007 65%, transparent 100%);
 }
 .horizon .plate {
   position: relative;
@@ -416,7 +415,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 @media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 88% { opacity: 1; }
+  0%, 78% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes flight-dawn {
@@ -629,3 +628,5 @@ footer .foot {
   border-top: 0;
   text-align: center;
 }
+
+footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
