@@ -606,3 +606,26 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   #ekip .person .bio { transition: scale .25s ease; }
   #ekip .person:hover .bio { scale: 1.025; }
 }
+
+footer .socials {
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 0 8px;
+}
+footer .socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+footer .socials a:hover, footer .socials a:focus-visible { color: var(--accent); }
+footer .socials svg { width: 27px; height: 27px; }
+footer .foot {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 0;
+  border-top: 0;
+  text-align: center;
+}
