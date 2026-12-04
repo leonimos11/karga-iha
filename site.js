@@ -84,7 +84,7 @@ function updateWorkflow() {
     const panel = workflowSection.firstElementChild;
     const stickyTop = parseFloat(getComputedStyle(panel).top);
     const travel = Math.max(1, bounds.height - panel.offsetHeight);
-    progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
+    progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / (travel * .82)));
     active = Math.round(progress * (workflowSteps.length - 1));
     workflow.style.setProperty("--workflow-shift", -progress * (workflowSteps.length - 1));
   } else {
