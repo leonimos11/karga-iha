@@ -57,7 +57,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     }
   }, { threshold: [0, .12] });
 
-  const targets = "main section h2, .split p, .work-card, .project-photo, .project-copy, .split li, .person .bio, #mentor h3, .meet, footer .socials";
+  const targets = "main section h2, .split p, .work-card, .explore-card, .project-photo, .project-copy, .split li, .person .bio, #mentor h3, .meet, footer .socials";
   document.querySelectorAll(targets).forEach(target => reveals.observe(target));
 }
 
