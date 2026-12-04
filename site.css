@@ -589,3 +589,20 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .explore-card:hover { scale: 1.025; }
 }
+
+@media (hover: hover) {
+  :is(.work-card, .project, .split li, .person, #mentor > div):hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px #05091138;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.work-card, .project, .split li, .person, #mentor > div) {
+    transition: scale .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  :is(.work-card, .project, .split li, #mentor > div):hover { scale: 1.025; }
+  /* Keep the team cards inside the horizontally scrolling track. */
+  #ekip .person { transition: border-color .25s ease, box-shadow .25s ease; }
+  #ekip .person .bio { transition: scale .25s ease; }
+  #ekip .person:hover .bio { scale: 1.025; }
+}
