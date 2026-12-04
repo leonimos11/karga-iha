@@ -740,7 +740,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
   padding: clamp(20px, 4vw, 50px);
   font-size: clamp(16px, 2vw, 24px);
 }
-.workflow-sliding li:hover { scale: 1; }
+
 .workflow-sliding li::before {
   position: static;
   margin-bottom: 12px;
@@ -779,4 +779,19 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
   font-size: clamp(16px, 1.45vw, 21px);
   line-height: 1.65;
   margin-top: 12px;
+}
+
+.workflow.workflow-sliding { width: 100%; max-width: none; }
+.workflow.workflow-sliding > div:last-child { max-width: none; }
+.workflow-sliding h2, .workflow-sliding > div > p { padding-inline: 16px; }
+.workflow-sliding .workflow-window {
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.workflow-sliding ol { padding-block: 12px 18px; }
+.workflow-sliding li {
+  margin-inline: max(20px, calc((100% - 900px) / 2));
+  border-bottom: 3px solid var(--accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .workflow-sliding li:hover { scale: 1.025; }
 }
