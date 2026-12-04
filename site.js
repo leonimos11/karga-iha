@@ -19,7 +19,7 @@ function showPublicCalendar(address) {
   frame.loading = "lazy";
   frame.referrerPolicy = "no-referrer";
   document.getElementById("calendar").replaceChildren(frame, link);
-  link.textContent = "Herkese açık takım takvimini aç ↗";
+  link.innerHTML = 'Herkese açık takım takvimini aç <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8"/></svg>';
 
 }
 showPublicCalendar(window.kargaTakvimAdresi);
@@ -68,9 +68,24 @@ const menuSections = Array.from(document.querySelectorAll('header nav a[href^="#
 })).filter(({ section }) => section);
 let scrollFrame = 0;
 let currentLink;
+const workflow = document.querySelector(".workflow ol");
+const workflowSteps = [...workflow.children];
+const verticalWorkflow = matchMedia("(max-width: 760px)");
+
+function updateWorkflow() {
+  const bounds = workflow.getBoundingClientRect();
+  const focusLine = window.innerHeight * .65;
+  const progress = Math.min(1, Math.max(0, (focusLine - bounds.top) / Math.max(1, bounds.height)));
+  const active = verticalWorkflow.matches
+    ? workflowSteps.findLastIndex(step => step.getBoundingClientRect().top <= focusLine)
+    : Math.floor(progress * (workflowSteps.length - 1));
+  workflow.style.setProperty("--workflow-progress", progress);
+  workflowSteps.forEach((step, index) => step.classList.toggle("is-current", index === active));
+}
 
 function updateScrollIndicators() {
   scrollFrame = 0;
+  updateWorkflow();
   const height = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.setProperty("--reading-progress", height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0);
   const line = Math.max(window.innerHeight * .33, progress.getBoundingClientRect().bottom + 24);

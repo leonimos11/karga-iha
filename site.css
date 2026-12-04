@@ -567,18 +567,18 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   background: var(--surface);
   font-weight: 600;
 }
-.explore-card span { color: var(--accent); }
+.explore-card .arrow-icon { color: var(--accent); }
 .explore-card:is(:hover, :focus-visible) {
   background: var(--panel);
   box-shadow: 0 10px 24px #05091155;
   text-decoration: none;
 }
-.explore-card:is(:hover, :focus-visible) span { color: var(--ink); }
+.explore-card:is(:hover, :focus-visible) .arrow-icon { color: var(--ink); }
 .explore-card:hover, .explore-card:focus-visible { border-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .explore-card { transition: scale .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
-  .explore-card span { transition: transform .25s ease, color .25s ease; }
-  .explore-card:is(:hover, :focus-visible) span { transform: translate(3px, 3px); }
+  .explore-card .arrow-icon { transition: transform .25s ease, color .25s ease; }
+  .explore-card:is(:hover, :focus-visible) .arrow-icon { transform: translate(3px, 3px); }
 }
 @media (max-width: 650px) {
   .explore-grid { grid-template-columns: 1fr; }
@@ -630,3 +630,59 @@ footer .foot {
 }
 
 footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
+
+.arrow-icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: middle; }
+.carousel .arrow-icon { width: 24px; height: 24px; }
+#calismalar .work-card, .workflow li { min-width: 0; }
+.workflow > div { max-width: none; }
+.workflow ol {
+  --workflow-progress: 0;
+  list-style: none;
+  counter-reset: workflow-step;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+  padding: 44px 0 0;
+}
+.workflow ol::before, .workflow ol::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--line);
+}
+.workflow ol::after {
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--workflow-progress));
+}
+.workflow li {
+  position: relative;
+  margin: 0;
+  counter-increment: workflow-step;
+}
+.workflow li::before {
+  content: counter(workflow-step);
+  position: absolute;
+  z-index: 1;
+  top: -45px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+.workflow li.is-current { border-color: var(--accent); }
+.workflow li.is-current::before { background: var(--accent); color: var(--paper); }
+@media (max-width: 760px) {
+  .workflow ol { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 46px; }
+  .workflow ol::before, .workflow ol::after { inset: 0 auto 0 15px; width: 2px; height: auto; }
+  .workflow ol::after { transform-origin: top; transform: scaleY(var(--workflow-progress)); }
+  .workflow li::before { top: 12px; left: -47px; }
+}
