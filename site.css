@@ -709,9 +709,11 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
-  gap: 0;
-  padding: 0 0 20px;
-  transform: translateX(var(--workflow-shift, 0%));
+  --workflow-gap: clamp(14px, 3vw, 36px);
+  gap: var(--workflow-gap);
+  padding: 0;
+  transform: translateX(calc(var(--workflow-shift, 0) * (100% + var(--workflow-gap))));
+  transition: transform 180ms ease-out;
 }
 .workflow-sliding ol::before, .workflow-sliding ol::after { display: none; }
 .workflow-sliding li {
@@ -725,21 +727,6 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
   margin-bottom: 12px;
 }
 .workflow-sliding li strong { font-size: clamp(22px, 3.5vw, 42px); }
-.workflow-sliding .workflow-window::before, .workflow-sliding .workflow-window::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  bottom: 4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--line);
-}
-.workflow-sliding .workflow-window::after {
-  background: var(--accent);
-  transform-origin: left;
-  transform: scaleX(var(--workflow-progress, 0));
-}
 @media (max-width: 650px) {
   .workflow.workflow-sliding { --workflow-top: 108px; min-height: 230svh; }
 }

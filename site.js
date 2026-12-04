@@ -86,7 +86,7 @@ function updateWorkflow() {
     const travel = Math.max(1, bounds.height - panel.offsetHeight);
     progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
     active = Math.round(progress * (workflowSteps.length - 1));
-    workflow.style.setProperty("--workflow-shift", (-100 * progress * (workflowSteps.length - 1)) + "%");
+    workflow.style.setProperty("--workflow-shift", -progress * (workflowSteps.length - 1));
   } else {
     const bounds = workflow.getBoundingClientRect();
     progress = Math.min(1, Math.max(0, (focusLine - bounds.top) / Math.max(1, bounds.height)));
