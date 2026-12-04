@@ -211,7 +211,15 @@ main section h2 { font-size: clamp(32px, 5.4vw, 72px); line-height: 1.02; }
 .split ol { padding-left: 1.5rem; }
 .split li { margin-bottom: 12px; padding: 16px; list-style-position: outside; }
 .split li strong { display: block; margin-bottom: 4px; }
-.navy { background: radial-gradient(ellipse at 15% 30%, #203b5a, #101929 72%); }
+#calismalar {
+  background: linear-gradient(to bottom, var(--surface) calc(100% - 54px), var(--paper));
+}
+.navy {
+  background:
+    linear-gradient(to bottom, var(--paper), transparent 56px),
+    linear-gradient(to top, #101929, transparent 48px),
+    radial-gradient(ellipse at 15% 30%, #203b5a, #101929 72%);
+}
 .person .bio { padding-block: clamp(17px, 3.5vw, 45px); }
 #mentor { border-top: 1px solid var(--line); }
 .booking { border-radius: var(--section-radius); overflow: hidden; }
@@ -468,7 +476,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 #ekip.ivory-section { padding-bottom: clamp(28px, 5vw, 64px); }
 #mentor.ivory-section { border-top: 0; padding-top: 0; }
-#takvim { background: #101722; }
+#takvim { background: linear-gradient(to bottom, var(--paper) calc(100% - 48px), #070a0e); }
 
 .ivory-band {
   --fade: clamp(80px, 11vw, 172px);
