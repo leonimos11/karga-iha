@@ -795,3 +795,14 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .workflow-sliding li:hover { scale: 1.025; }
 }
+
+.member-link {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 8px;
+  color: var(--accent);
+}
+.member-link svg { width: 22px; height: 22px; }
+.member-link:hover { color: var(--ink); }
