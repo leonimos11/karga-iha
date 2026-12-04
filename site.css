@@ -752,3 +752,12 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 @media (max-width: 650px) {
   .workflow-sliding li { margin-inline: 4px; min-height: 220px; }
 }
+
+.workflow.split > div:last-child {
+  max-width: 1060px;
+  margin-inline: auto;
+  text-align: center;
+}
+.workflow.split > div > p { margin-inline: auto; }
+.workflow li { border-bottom: 2px solid var(--accent); }
+.workflow-sliding li::before { margin-inline: auto; }
