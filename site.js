@@ -57,7 +57,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     }
   }, { threshold: [0, .12] });
 
-  const targets = "main section h2, .split p, .work-card, .explore-card, .project-photo, .project-copy, .split li, .person .bio, #mentor h3, .meet, footer .socials";
+  const targets = "main section h2, .split p, .work-card, .explore-card, .project-photo, .project-copy, .split li:not(.workflow li), .person .bio, #mentor h3, .meet, footer .socials";
   document.querySelectorAll(targets).forEach(target => reveals.observe(target));
 }
 
@@ -70,16 +70,31 @@ let scrollFrame = 0;
 let currentLink;
 const workflow = document.querySelector(".workflow ol");
 const workflowSteps = [...workflow.children];
+const workflowSection = workflow.closest(".workflow");
+const stickyWorkflow = matchMedia("(min-height: 540px) and (prefers-reduced-motion: no-preference)");
 const verticalWorkflow = matchMedia("(max-width: 760px)");
 
 function updateWorkflow() {
-  const bounds = workflow.getBoundingClientRect();
+  workflowSection.classList.toggle("workflow-sliding", stickyWorkflow.matches);
   const focusLine = window.innerHeight * .65;
-  const progress = Math.min(1, Math.max(0, (focusLine - bounds.top) / Math.max(1, bounds.height)));
-  const active = verticalWorkflow.matches
-    ? workflowSteps.findLastIndex(step => step.getBoundingClientRect().top <= focusLine)
-    : Math.floor(progress * (workflowSteps.length - 1));
-  workflow.style.setProperty("--workflow-progress", progress);
+  let progress;
+  let active;
+  if (stickyWorkflow.matches) {
+    const bounds = workflowSection.getBoundingClientRect();
+    const panel = workflowSection.firstElementChild;
+    const stickyTop = parseFloat(getComputedStyle(panel).top);
+    const travel = Math.max(1, bounds.height - panel.offsetHeight);
+    progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
+    active = Math.round(progress * (workflowSteps.length - 1));
+    workflow.style.setProperty("--workflow-shift", (-100 * progress * (workflowSteps.length - 1)) + "%");
+  } else {
+    const bounds = workflow.getBoundingClientRect();
+    progress = Math.min(1, Math.max(0, (focusLine - bounds.top) / Math.max(1, bounds.height)));
+    active = verticalWorkflow.matches
+      ? workflowSteps.findLastIndex(step => step.getBoundingClientRect().top <= focusLine)
+      : Math.floor(progress * (workflowSteps.length - 1));
+  }
+  workflowSection.style.setProperty("--workflow-progress", progress);
   workflowSteps.forEach((step, index) => step.classList.toggle("is-current", index === active));
 }
 
@@ -102,6 +117,7 @@ function scheduleScrollIndicators() {
 
 window.addEventListener("scroll", scheduleScrollIndicators, { passive: true });
 window.addEventListener("resize", scheduleScrollIndicators);
+stickyWorkflow.addEventListener("change", scheduleScrollIndicators);
 scheduleScrollIndicators();
 
 function playOpening() {

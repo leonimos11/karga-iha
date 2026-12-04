@@ -636,7 +636,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 #calismalar .work-card, .workflow li { min-width: 0; }
 .workflow > div { max-width: none; }
 .workflow ol {
-  --workflow-progress: 0;
+  --workflow-progress: inherit;
   list-style: none;
   counter-reset: workflow-step;
   display: grid;
@@ -685,4 +685,61 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
   .workflow ol::before, .workflow ol::after { inset: 0 auto 0 15px; width: 2px; height: auto; }
   .workflow ol::after { transform-origin: top; transform: scaleY(var(--workflow-progress)); }
   .workflow li::before { top: 12px; left: -47px; }
+}
+
+.workflow.workflow-sliding {
+  --workflow-top: 88px;
+  min-height: 260svh;
+  padding-block: 0;
+}
+.workflow-sliding > div {
+  position: sticky;
+  top: var(--workflow-top);
+  min-height: calc(85svh - var(--workflow-top));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 24px;
+}
+.workflow-sliding .workflow-window {
+  overflow: clip;
+  position: relative;
+}
+.workflow-sliding ol {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 0;
+  padding: 0 0 20px;
+  transform: translateX(var(--workflow-shift, 0%));
+}
+.workflow-sliding ol::before, .workflow-sliding ol::after { display: none; }
+.workflow-sliding li {
+  min-height: clamp(150px, 25vh, 270px);
+  padding: clamp(20px, 4vw, 50px);
+  font-size: clamp(16px, 2vw, 24px);
+}
+.workflow-sliding li:hover { scale: 1; }
+.workflow-sliding li::before {
+  position: static;
+  margin-bottom: 12px;
+}
+.workflow-sliding li strong { font-size: clamp(22px, 3.5vw, 42px); }
+.workflow-sliding .workflow-window::before, .workflow-sliding .workflow-window::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--line);
+}
+.workflow-sliding .workflow-window::after {
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--workflow-progress, 0));
+}
+@media (max-width: 650px) {
+  .workflow.workflow-sliding { --workflow-top: 108px; min-height: 230svh; }
 }
