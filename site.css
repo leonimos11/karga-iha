@@ -296,6 +296,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 .hero.horizon::before {
   inset: 0 0 20%;
   background: radial-gradient(ellipse at 50% 73%, #36506c 0%, #172941 28%, transparent 67%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
 }
 .horizon .intro { text-align: center; }
 .horizon h1 {
@@ -568,11 +569,23 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
   font-weight: 600;
 }
 .explore-card span { color: var(--accent); }
+.explore-card:is(:hover, :focus-visible) {
+  background: var(--panel);
+  box-shadow: 0 10px 24px #05091155;
+  text-decoration: none;
+}
+.explore-card:is(:hover, :focus-visible) span { color: var(--ink); }
 .explore-card:hover, .explore-card:focus-visible { border-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .explore-card { transition: border-color .25s ease; }
+  .explore-card { transition: scale .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+  .explore-card span { transition: transform .25s ease, color .25s ease; }
+  .explore-card:is(:hover, :focus-visible) span { transform: translate(3px, 3px); }
 }
 @media (max-width: 650px) {
   .explore-grid { grid-template-columns: 1fr; }
   .explore-card { min-height: 60px; padding: 12px 16px; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .explore-card:hover { scale: 1.025; }
 }
