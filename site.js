@@ -154,6 +154,7 @@ function playOpening() {
   function close() {
     clearTimeout(timeout);
     clearTimeout(revealTimer);
+    clearTimeout(alignmentTimer);
     document.removeEventListener("keydown", onKeyDown);
     root.classList.remove("opening-pending");
     opening.remove();
@@ -168,14 +169,22 @@ function playOpening() {
   root.classList.add("has-played-opening");
   document.body.prepend(opening);
 
-  // Measure both logos before the opening animation starts.
-  mark.style.animation = "none";
-  const start = mark.getBoundingClientRect();
-  const hero = document.querySelector(".hero .plate img").getBoundingClientRect();
-  opening.style.setProperty("--mark-x", (hero.left + hero.width / 2 - start.left - start.width / 2) + "px");
-  opening.style.setProperty("--mark-y", (hero.top + hero.height / 2 - start.top - start.height / 2) + "px");
-  opening.style.setProperty("--mark-scale", hero.width / start.width);
-  mark.style.removeProperty("animation");
+  const heroMark = document.querySelector(".hero .plate img");
+  function alignMark() {
+    const stage = opening.getBoundingClientRect();
+    const hero = heroMark.getBoundingClientRect();
+    const width = mark.offsetWidth;
+    const height = mark.offsetHeight;
+    if (!width || !height) return;
+    const x = hero.left + hero.width / 2 - stage.left - mark.offsetLeft - width / 2;
+    const y = hero.top + hero.height / 2 - stage.top - mark.offsetTop - height / 2;
+    opening.style.setProperty("--mark-x", x + "px");
+    opening.style.setProperty("--mark-y", y + "px");
+    opening.style.setProperty("--mark-scale", hero.width / width);
+  }
+  alignMark();
+  // Fonts can change the height of the slogan and move the hero emblem.
+  const alignmentTimer = setTimeout(alignMark, 2800);
   const revealTimer = setTimeout(() => root.classList.remove("opening-pending"), 3200);
   const timeout = setTimeout(close, 4550);
 }
