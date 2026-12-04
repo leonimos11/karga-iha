@@ -476,7 +476,17 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 }
 #ekip.ivory-section { padding-bottom: clamp(28px, 5vw, 64px); }
 #mentor.ivory-section { border-top: 0; padding-top: 0; }
-#takvim { background: linear-gradient(to bottom, var(--paper) calc(100% - 48px), #070a0e); }
+#takvim {
+  --calendar-surface: #17191d;
+  background: linear-gradient(to bottom, var(--paper), var(--calendar-surface) 90px,
+    var(--calendar-surface) calc(100% - 60px), #070a0e);
+}
+#takvim .booking {
+  background: linear-gradient(120deg, #222731, #151515 58%);
+  border-color: #363b43;
+}
+#takvim .cal-live { border-color: #363b43; }
+#takvim .cal-live iframe { background: #141414; }
 
 .ivory-band {
   --fade: clamp(80px, 11vw, 172px);
