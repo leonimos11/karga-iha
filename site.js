@@ -24,7 +24,8 @@ function showPublicCalendar(address) {
 }
 showPublicCalendar(window.kargaTakvimAdresi);
 
-if (window.Lenis) {
+const safariLight = document.documentElement.classList.contains("safari-light");
+if (!safariLight && window.Lenis) {
   new window.Lenis({
     autoRaf: true,
     smoothWheel: true,
@@ -38,7 +39,7 @@ if (window.Lenis) {
 }
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
+if (!safariLight && !reducedMotion.matches && "IntersectionObserver" in window) {
   const played = new WeakSet();
   const reveals = new IntersectionObserver(entries => {
     let index = 0;
@@ -75,11 +76,12 @@ const stickyWorkflow = matchMedia("(min-height: 540px) and (prefers-reduced-moti
 const verticalWorkflow = matchMedia("(max-width: 760px)");
 
 function updateWorkflow() {
-  workflowSection.classList.toggle("workflow-sliding", stickyWorkflow.matches);
+  const slides = !safariLight && stickyWorkflow.matches;
+  workflowSection.classList.toggle("workflow-sliding", slides);
   const focusLine = window.innerHeight * .65;
   let progress;
   let active;
-  if (stickyWorkflow.matches) {
+  if (slides) {
     const bounds = workflowSection.getBoundingClientRect();
     const panel = workflowSection.firstElementChild;
     const stickyTop = parseFloat(getComputedStyle(panel).top);
@@ -195,7 +197,7 @@ const emblemStage = document.querySelector(".horizon .plate");
 const emblemMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 if (emblemStage) {
   emblemStage.addEventListener("pointermove", event => {
-    if (!emblemMotion.matches || event.pointerType !== "mouse"
+    if (safariLight || !emblemMotion.matches || event.pointerType !== "mouse"
       || document.querySelector(".flight-opening")) return;
     const rect = emblemStage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
