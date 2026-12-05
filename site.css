@@ -807,7 +807,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 .member-link svg { width: 22px; height: 22px; }
 .member-link:hover { color: var(--ink); }
 
-/* Keep Safari on the native document layout without expensive animated layers. */
-html.safari-light { scroll-behavior: auto; }
-.safari-light .hero :is(figure, img, h1 span, h1 em, .lead, .actions) { animation: none; }
-.safari-light .hero .plate img { filter: none; }
+/* Keep optional light mode on the native document layout without expensive animated layers. */
+html.motion-light { scroll-behavior: auto; }
+.motion-light .hero :is(figure, img, h1 span, h1 em, .lead, .actions) { animation: none; }
+.motion-light .hero .plate img { filter: none; }
