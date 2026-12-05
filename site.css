@@ -811,3 +811,12 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 html.motion-light { scroll-behavior: auto; }
 .motion-light .hero :is(figure, img, h1 span, h1 em, .lead, .actions) { animation: none; }
 .motion-light .hero .plate img { filter: none; }
+
+.member-link-pending:disabled {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  opacity: .55;
+  cursor: default;
+}
